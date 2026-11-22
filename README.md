@@ -45,11 +45,23 @@ time para rodar também na IA de suporte interna da empresa — essa segunda
 versão integrada via API não está incluída aqui (não tenho acesso a ela e
 não é necessária para demonstrar a lógica, que é a mesma).
 
+## Fluxo de decisão (BPMN)
+
+Modelagem da lógica condicional do prompt (pool, raias e gateways, notação
+BPMN 2.0 — gerado com [bpmn.io](https://bpmn.io), open source):
+
+![Fluxo de decisão do prompt](docs/fluxo-decisao-bpmn.png)
+
+Arquivo fonte editável: [`docs/fluxo-decisao-bpmn.bpmn`](docs/fluxo-decisao-bpmn.bpmn)
+(abre em qualquer modelador BPMN 2.0 compatível, ex. Camunda Modeler).
+
 ## Estrutura
 
 ```
 prompt/resumir-atendimento.md   → prompt completo, sanitizado
 exemplos/exemplo-ticket.md      → entrada/saída fictícias (dados sintéticos)
+docs/fluxo-decisao-bpmn.png     → diagrama BPMN da lógica condicional
+docs/fluxo-decisao-bpmn.bpmn    → fonte editável do diagrama (BPMN 2.0)
 ```
 
 ## Resultado

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+    xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+    id="Definitions_1" targetNamespace="http://portfolio.pedro/resumo-atendimento">
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Participant_1" name="Resumo de Atendimento com IA (NovaTech ERP)" processRef="Process_1" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_Analista" name="Analista">
+        <bpmn:flowNodeRef>start1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>task1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Sistema" name="Sistema (Prompt de IA)">
+        <bpmn:flowNodeRef>task2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gw4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>task_a</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>task_b</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>task_c</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>task_d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>task_final</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start1" name="Atendimento finalizado
+e documentado"><bpmn:outgoing>f_start1_task1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:task id="task1" name="Enviar contexto (texto,
+áudio, prints) à IA"><bpmn:incoming>f_start1_task1</bpmn:incoming><bpmn:outgoing>f_task1_task2</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="task2" name="Extrair Demanda, Análise,
+Solução e Métricas"><bpmn:incoming>f_task1_task2</bpmn:incoming><bpmn:outgoing>f_task2_gw1</bpmn:outgoing></bpmn:task>
+    <bpmn:exclusiveGateway id="gw1" name="Tarefa ClickUp comentada
+e campo vazio no ticket?"><bpmn:incoming>f_task2_gw1</bpmn:incoming><bpmn:outgoing>f_gw1_task_a</bpmn:outgoing><bpmn:outgoing>f_gw1_gw2_nao</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:task id="task_a" name="Gerar aviso: tarefa ClickUp
+comentada, não vinculada"><bpmn:incoming>f_gw1_task_a</bpmn:incoming><bpmn:outgoing>f_task_a_gw2</bpmn:outgoing></bpmn:task>
+    <bpmn:exclusiveGateway id="gw2" name="Campo ClickUp do ticket
+está preenchido?"><bpmn:incoming>f_gw1_gw2_nao</bpmn:incoming><bpmn:incoming>f_task_a_gw2</bpmn:incoming><bpmn:outgoing>f_gw2_task_b</bpmn:outgoing><bpmn:outgoing>f_gw2_gw3_nao</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:task id="task_b" name="Gerar sugestão de retorno
+(Tarefa ClickUp)"><bpmn:incoming>f_gw2_task_b</bpmn:incoming><bpmn:outgoing>f_task_b_gw3</bpmn:outgoing></bpmn:task>
+    <bpmn:exclusiveGateway id="gw3" name="Cliente combinou retorno
+ou há pendência?"><bpmn:incoming>f_gw2_gw3_nao</bpmn:incoming><bpmn:incoming>f_task_b_gw3</bpmn:incoming><bpmn:outgoing>f_gw3_task_c</bpmn:outgoing><bpmn:outgoing>f_gw3_gw4_nao</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:task id="task_c" name="Gerar sugestão
+(Aguardando Retorno)"><bpmn:incoming>f_gw3_task_c</bpmn:incoming><bpmn:outgoing>f_task_c_gw4</bpmn:outgoing></bpmn:task>
+    <bpmn:exclusiveGateway id="gw4" name="Cliente solicitou SDC com
+retorno pendente?"><bpmn:incoming>f_gw3_gw4_nao</bpmn:incoming><bpmn:incoming>f_task_c_gw4</bpmn:incoming><bpmn:outgoing>f_gw4_task_d</bpmn:outgoing><bpmn:outgoing>f_gw4_task_final_nao</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:task id="task_d" name="Gerar aviso + sugestão
+(Aguardando Retorno — SDC)"><bpmn:incoming>f_gw4_task_d</bpmn:incoming><bpmn:outgoing>f_task_d_task_final</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="task_final" name="Montar resumo final
+formatado"><bpmn:incoming>f_gw4_task_final_nao</bpmn:incoming><bpmn:incoming>f_task_d_task_final</bpmn:incoming><bpmn:outgoing>f_task_final_end1</bpmn:outgoing></bpmn:task>
+    <bpmn:endEvent id="end1" name="Resumo entregue
+ao analista"><bpmn:incoming>f_task_final_end1</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_start1_task1" name="" sourceRef="start1" targetRef="task1" />
+    <bpmn:sequenceFlow id="f_task1_task2" name="" sourceRef="task1" targetRef="task2" />
+    <bpmn:sequenceFlow id="f_task2_gw1" name="" sourceRef="task2" targetRef="gw1" />
+    <bpmn:sequenceFlow id="f_gw1_task_a" name="Sim" sourceRef="gw1" targetRef="task_a" />
+    <bpmn:sequenceFlow id="f_gw1_gw2_nao" name="Não" sourceRef="gw1" targetRef="gw2" />
+    <bpmn:sequenceFlow id="f_task_a_gw2" name="" sourceRef="task_a" targetRef="gw2" />
+    <bpmn:sequenceFlow id="f_gw2_task_b" name="Sim" sourceRef="gw2" targetRef="task_b" />
+    <bpmn:sequenceFlow id="f_gw2_gw3_nao" name="Não" sourceRef="gw2" targetRef="gw3" />
+    <bpmn:sequenceFlow id="f_task_b_gw3" name="" sourceRef="task_b" targetRef="gw3" />
+    <bpmn:sequenceFlow id="f_gw3_task_c" name="Sim" sourceRef="gw3" targetRef="task_c" />
+    <bpmn:sequenceFlow id="f_gw3_gw4_nao" name="Não" sourceRef="gw3" targetRef="gw4" />
+    <bpmn:sequenceFlow id="f_task_c_gw4" name="" sourceRef="task_c" targetRef="gw4" />
+    <bpmn:sequenceFlow id="f_gw4_task_d" name="Sim" sourceRef="gw4" targetRef="task_d" />
+    <bpmn:sequenceFlow id="f_gw4_task_final_nao" name="Não" sourceRef="gw4" targetRef="task_final" />
+    <bpmn:sequenceFlow id="f_task_d_task_final" name="" sourceRef="task_d" targetRef="task_final" />
+    <bpmn:sequenceFlow id="f_task_final_end1" name="" sourceRef="task_final" targetRef="end1" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collaboration_1">
+      <bpmndi:BPMNShape id="Participant_1_di" bpmnElement="Participant_1" isHorizontal="true">
+        <dc:Bounds x="0" y="0" width="2046" height="460" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Analista_di" bpmnElement="Lane_Analista" isHorizontal="true">
+        <dc:Bounds x="30" y="0" width="2016" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Sistema_di" bpmnElement="Lane_Sistema" isHorizontal="true">
+        <dc:Bounds x="30" y="180" width="2016" height="280" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start1_di" bpmnElement="start1">
+        <dc:Bounds x="140" y="72" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task1_di" bpmnElement="task1">
+        <dc:Bounds x="220" y="50" width="130" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task2_di" bpmnElement="task2">
+        <dc:Bounds x="410" y="260" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw1_di" bpmnElement="gw1">
+        <dc:Bounds x="610" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_a_di" bpmnElement="task_a">
+        <dc:Bounds x="700" y="185" width="150" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw2_di" bpmnElement="gw2">
+        <dc:Bounds x="890" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_b_di" bpmnElement="task_b">
+        <dc:Bounds x="980" y="185" width="150" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw3_di" bpmnElement="gw3">
+        <dc:Bounds x="1170" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_c_di" bpmnElement="task_c">
+        <dc:Bounds x="1260" y="185" width="150" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw4_di" bpmnElement="gw4">
+        <dc:Bounds x="1450" y="275" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_d_di" bpmnElement="task_d">
+        <dc:Bounds x="1540" y="185" width="150" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_final_di" bpmnElement="task_final">
+        <dc:Bounds x="1730" y="260" width="150" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end1_di" bpmnElement="end1">
+        <dc:Bounds x="1950" y="72" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f_start1_task1_di" bpmnElement="f_start1_task1">
+        <di:waypoint x="176" y="90" />
+        <di:waypoint x="220" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_task1_task2_di" bpmnElement="f_task1_task2">
+        <di:waypoint x="350" y="90" />
+        <di:waypoint x="410" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_task2_gw1_di" bpmnElement="f_task2_gw1">
+        <di:waypoint x="550" y="300" />
+        <di:waypoint x="610" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_gw1_task_a_di" bpmnElement="f_gw1_task_a">
+        <di:waypoint x="660" y="300" />
+        <di:waypoint x="700" y="222" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_gw1_gw2_nao_di" bpmnElement="f_gw1_gw2_nao">
+        <di:waypoint x="660" y="300" />
+        <di:waypoint x="890" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_task_a_gw2_di" bpmnElement="f_task_a_gw2">
+        <di:waypoint x="850" y="222" />
+        <di:waypoint x="890" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_gw2_task_b_di" bpmnElement="f_gw2_task_b">
+        <di:waypoint x="940" y="300" />
+        <di:waypoint x="980" y="222" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_gw2_gw3_nao_di" bpmnElement="f_gw2_gw3_nao">
+        <di:waypoint x="940" y="300" />
+        <di:waypoint x="1170" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_task_b_gw3_di" bpmnElement="f_task_b_gw3">
+        <di:waypoint x="1130" y="222" />
+        <di:waypoint x="1170" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_gw3_task_c_di" bpmnElement="f_gw3_task_c">
+        <di:waypoint x="1220" y="300" />
+        <di:waypoint x="1260" y="222" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_gw3_gw4_nao_di" bpmnElement="f_gw3_gw4_nao">
+        <di:waypoint x="1220" y="300" />
+        <di:waypoint x="1450" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_task_c_gw4_di" bpmnElement="f_task_c_gw4">
+        <di:waypoint x="1410" y="222" />
+        <di:waypoint x="1450" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_gw4_task_d_di" bpmnElement="f_gw4_task_d">
+        <di:waypoint x="1500" y="300" />
+        <di:waypoint x="1540" y="222" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_gw4_task_final_nao_di" bpmnElement="f_gw4_task_final_nao">
+        <di:waypoint x="1500" y="300" />
+        <di:waypoint x="1730" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_task_d_task_final_di" bpmnElement="f_task_d_task_final">
+        <di:waypoint x="1690" y="222" />
+        <di:waypoint x="1730" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_task_final_end1_di" bpmnElement="f_task_final_end1">
+        <di:waypoint x="1880" y="300" />
+        <di:waypoint x="1950" y="90" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

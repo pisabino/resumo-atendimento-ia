@@ -7,6 +7,8 @@ literais, como o atendimento realmente impactou o cliente — inclusive
 quando a causa não é um bug, mas uma limitação do próprio sistema frente à
 expectativa do cliente.
 
+![Caminho percorrido no fluxo (destacado em verde) — nenhum bloco condicional acionado](../docs/fluxo-exemplo-4-sentimento-frustrado.png)
+
 ## Entrada (histórico do atendimento, resumido)
 
 > **Cliente:** Preciso que o módulo de Vendas atualize o estoque em tempo

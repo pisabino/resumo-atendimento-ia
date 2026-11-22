@@ -1,5 +1,7 @@
 # Exemplo 3 (dados 100% fictícios) — Regra 9.2: Tarefa ClickUp já vinculada
 
+![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-3-tarefa-vinculada.png)
+
 ## Entrada (histórico do atendimento, resumido)
 
 > **Cliente:** Bom dia! A gente precisava de um relatório que mostrasse o

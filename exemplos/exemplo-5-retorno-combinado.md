@@ -1,5 +1,7 @@
 # Exemplo 5 (dados 100% fictícios) — Regra 9.3: Retorno do cliente combinado
 
+![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-5-retorno-combinado.png)
+
 ## Entrada (histórico do atendimento, resumido)
 
 > **Cliente:** Oi! Reparei que o desconto aplicado numa proposta ficou

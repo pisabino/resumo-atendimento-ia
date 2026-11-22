@@ -55,6 +55,10 @@ BPMN 2.0 — gerado com [bpmn.io](https://bpmn.io), open source):
 Arquivo fonte editável: [`docs/fluxo-decisao-bpmn.bpmn`](docs/fluxo-decisao-bpmn.bpmn)
 (abre em qualquer modelador BPMN 2.0 compatível, ex. Camunda Modeler).
 
+Cada exemplo em `exemplos/` traz também o mesmo diagrama com o caminho
+percorrido naquele caso destacado em verde, pra visualizar rapidamente
+qual gateway/regra foi acionado sem precisar ler o prompt inteiro.
+
 ## Estrutura
 
 ```

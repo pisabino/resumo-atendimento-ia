@@ -6,11 +6,12 @@ padronizado, auditável e sem alucinação, prontos para colar de volta no
 sistema de tickets.
 
 > **Contexto:** desenvolvido para o time de suporte técnico de um ERP
-> (aqui referido como **NovaTech ERP**, nome fictício — dados, domínio e
-> identificadores de ferramentas internos foram sanitizados; a lógica de
-> negócio é a real, usada em produção). Projeto de portfólio da minha
-> Pós-graduação em Automação Inteligente: RPA, IA e Hiperautomação (PUC
-> Minas), ligado à minha transição de carreira para IA/Dados.
+> (aqui referido como **NovaTech ERP**, nome fictício — dados, domínio
+> (`novatech-erp.com.br`, também fictício) e identificadores de ferramentas
+> internos foram sanitizados; a lógica de negócio é a real, usada em
+> produção). Projeto de portfólio da minha Pós-graduação em Automação
+> Inteligente: RPA, IA e Hiperautomação (PUC Minas), ligado à minha
+> transição de carreira para IA/Dados.
 
 ## Problema
 
@@ -29,11 +30,13 @@ Um prompt único, com:
 - **Fluxo de extração estruturado**: título, categoria, demanda, análise,
   solução, documentação, métricas de satisfação/churn com citações literais
   do cliente.
-- **Verificações condicionais automáticas** (ex.: existe uma tarefa de
-  acompanhamento comentada na conversa mas não vinculada ao ticket? o
-  cliente pediu para falar com outro time e ficou de retornar?) que, quando
-  verdadeiras, geram avisos e sugestões de mensagem de retorno ao cliente —
-  sem inventar conteúdo, só reorganizando o que já foi dito.
+- **Verificações condicionais automáticas** — o prompt cobre 4 cenários
+  distintos sem intervenção manual: (1) tarefa de desenvolvimento comentada
+  na conversa mas não vinculada ao ticket; (2) tarefa já vinculada, gerando
+  sugestão de retorno padrão; (3) cliente combinou retorno por outro canal;
+  (4) cliente pediu para falar com outro time (sucesso do cliente) e ficou
+  de retornar. Quando identificados, o prompt gera avisos e sugestões de
+  mensagem — sem inventar conteúdo, só reorganizando o que já foi dito.
 - **Formato de saída rígido** (rótulos em negrito, espaçamento, listas) para
   colar direto no campo de observação do ticket sem retrabalho manual.
 

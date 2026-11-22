@@ -9,8 +9,9 @@
 > com sucesso.
 > **Cliente:** Perfeito, funcionou aqui também, muito obrigado!
 > **Analista:** Que bom! Vou deixar registrado por aqui. Abri a tarefa
-> SUP-20391 no ClickUp para o time de produto revisar a regra de CFOP por
-> estado, porque pode acontecer de novo com outros clientes.
+> SUP-30842 (código de exemplo, não real) no ClickUp para o time de produto
+> revisar a regra de CFOP por estado, porque pode acontecer de novo com
+> outros clientes.
 
 *(Campo "ClickUp" no ticket do Movidesk: em branco)*
 *(Campo "Documentação externa": em branco)*
@@ -49,4 +50,4 @@ Resultado: nota emitida com sucesso, confirmado pelo cliente.
 ---
 
 **Observação:** gerado por IA — Atenção: há uma tarefa ClickUp comentada no
-atendimento (SUP-20391), mas não preenchida no campo "ClickUp" do ticket.
+atendimento (SUP-30842), mas não preenchida no campo "ClickUp" do ticket.

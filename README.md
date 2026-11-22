@@ -58,11 +58,30 @@ Arquivo fonte editável: [`docs/fluxo-decisao-bpmn.bpmn`](docs/fluxo-decisao-bpm
 ## Estrutura
 
 ```
-prompt/resumir-atendimento.md   → prompt completo, sanitizado
-exemplos/exemplo-ticket.md      → entrada/saída fictícias (dados sintéticos)
-docs/fluxo-decisao-bpmn.png     → diagrama BPMN da lógica condicional
-docs/fluxo-decisao-bpmn.bpmn    → fonte editável do diagrama (BPMN 2.0)
+prompt/resumir-atendimento.md         → prompt completo, sanitizado
+exemplos/exemplo-1-tarefa-nao-vinculada.md → regra 9.1 (tarefa ClickUp comentada, não vinculada)
+exemplos/exemplo-2-sdc-pendente.md         → regra 9.4 (solicitação de SDC, retorno pendente)
+exemplos/exemplo-3-tarefa-vinculada.md     → regra 9.2 (tarefa ClickUp já vinculada)
+exemplos/exemplo-4-sentimento-frustrado.md → regra 8 (métricas de sentimento/satisfação/churn)
+exemplos/exemplo-5-retorno-combinado.md    → regra 9.3 (cliente combinou retorno por e-mail)
+docs/fluxo-decisao-bpmn.png            → diagrama BPMN da lógica condicional
+docs/fluxo-decisao-bpmn.bpmn           → fonte editável do diagrama (BPMN 2.0)
 ```
+
+## Exemplos
+
+| # | Cenário | Regra do prompt demonstrada |
+|---|---|---|
+| 1 | Tarefa de melhoria comentada na conversa, mas não vinculada ao ticket | 9.1 |
+| 2 | Cliente solicitou consultoria/SDC e ficou de retornar após aprovação interna | 9.4 |
+| 3 | Demanda já atendida por tarefa existente, vinculada pelo analista | 9.2 |
+| 4 | Cliente frustrado por limitação estrutural do sistema (sem gatilho condicional) | 8 |
+| 5 | Cliente precisa confirmar algo internamente e retorna por e-mail | 9.3 |
+
+Os cinco juntos cobrem as 4 verificações condicionais (9.1 a 9.4) e a
+classificação objetiva de sentimento/satisfação/churn (8) em um caso onde
+nenhum bloco condicional se aplica — mostrando que o prompt não gera ruído
+fora de contexto.
 
 ## Resultado
 
@@ -75,7 +94,8 @@ docs/fluxo-decisao-bpmn.bpmn    → fonte editável do diagrama (BPMN 2.0)
 ## Stack
 
 Google Gemini (prompt engineering) · Movidesk (ticket) · ClickUp (tarefas) —
-ambas ferramentas de mercado, citadas apenas pelo papel que exercem no fluxo.
+as duas últimas são ferramentas de mercado, citadas apenas pelo papel que
+exercem no fluxo.
 
 ---
 *Dados de exemplo são fictícios. Nenhuma informação real de clientes,

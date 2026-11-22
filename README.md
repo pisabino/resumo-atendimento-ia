@@ -1,0 +1,67 @@
+# Resumo Automático de Atendimento com IA Generativa
+
+Prompt estruturado (Google Gemini) que analisa o histórico completo de um
+atendimento de suporte — texto, áudio e prints de tela — e gera um registro
+padronizado, auditável e sem alucinação, prontos para colar de volta no
+sistema de tickets.
+
+> **Contexto:** desenvolvido para o time de suporte técnico de um ERP
+> (aqui referido como **NovaTech ERP**, nome fictício — dados, domínio e
+> identificadores de ferramentas internos foram sanitizados; a lógica de
+> negócio é a real, usada em produção). Projeto de portfólio da minha
+> Pós-graduação em Automação Inteligente: RPA, IA e Hiperautomação (PUC
+> Minas), ligado à minha transição de carreira para IA/Dados.
+
+## Problema
+
+Cada atendimento de suporte gerava um resumo manual no ticket — repetitivo,
+inconsistente entre analistas e fácil de esquecer um passo (ex.: avisar que
+havia uma tarefa pendente no board de desenvolvimento, ou que o cliente
+tinha combinado retorno por outro canal). Isso consumia tempo do analista e
+gerava perda de informação para quem reabria o ticket depois.
+
+## Solução
+
+Um prompt único, com:
+- **Regra de zero alucinação** como prioridade absoluta — só registra o que
+  está literalmente no texto, imagem ou áudio da conversa; nunca completa
+  dados ausentes "por plausibilidade".
+- **Fluxo de extração estruturado**: título, categoria, demanda, análise,
+  solução, documentação, métricas de satisfação/churn com citações literais
+  do cliente.
+- **Verificações condicionais automáticas** (ex.: existe uma tarefa de
+  acompanhamento comentada na conversa mas não vinculada ao ticket? o
+  cliente pediu para falar com outro time e ficou de retornar?) que, quando
+  verdadeiras, geram avisos e sugestões de mensagem de retorno ao cliente —
+  sem inventar conteúdo, só reorganizando o que já foi dito.
+- **Formato de saída rígido** (rótulos em negrito, espaçamento, listas) para
+  colar direto no campo de observação do ticket sem retrabalho manual.
+
+Depois de validado no fluxo via Gemini (web), a lógica foi adaptada pelo
+time para rodar também na IA de suporte interna da empresa — essa segunda
+versão integrada via API não está incluída aqui (não tenho acesso a ela e
+não é necessária para demonstrar a lógica, que é a mesma).
+
+## Estrutura
+
+```
+prompt/resumir-atendimento.md   → prompt completo, sanitizado
+exemplos/exemplo-ticket.md      → entrada/saída fictícias (dados sintéticos)
+```
+
+## Resultado
+
+- Padronização total do formato de resumo entre analistas.
+- Zero retrabalho para identificar pendências esquecidas (tarefa de
+  desenvolvimento sem vínculo, retorno de cliente combinado, solicitação a
+  outro time) — o prompt sinaliza automaticamente.
+- Base para a adaptação posterior à IA de suporte interna da empresa.
+
+## Stack
+
+Google Gemini (prompt engineering) · Movidesk (ticket) · ClickUp (tarefas) —
+ambas ferramentas de mercado, citadas apenas pelo papel que exercem no fluxo.
+
+---
+*Dados de exemplo são fictícios. Nenhuma informação real de clientes,
+empresa ou ambiente de produção está presente neste repositório.*

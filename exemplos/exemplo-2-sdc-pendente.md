@@ -1,5 +1,7 @@
 # Exemplo 2 (dados 100% fictícios) — Regra 9.4: Solicitação de SDC com retorno pendente
 
+![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-2-sdc-pendente.png)
+
 ## Entrada (histórico do atendimento, resumido)
 
 > **Cliente:** Oi, boa tarde! Eu queria entender melhor algumas contas do

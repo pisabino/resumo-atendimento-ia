@@ -1,4 +1,6 @@
-# Exemplo (dados 100% fictícios)
+# Exemplo 1 (dados 100% fictícios) — Regra 9.1: Tarefa ClickUp comentada, não vinculada
+
+![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-1-tarefa-nao-vinculada.png)
 
 ## Entrada (histórico do atendimento, resumido)
 

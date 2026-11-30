@@ -10,8 +10,7 @@ sistema de tickets.
 > (`novatech-erp.com.br`, também fictício) e identificadores de ferramentas
 > internos foram sanitizados; a lógica de negócio é a real, usada em
 > produção). Projeto de portfólio da minha Pós-graduação em Automação
-> Inteligente: RPA, IA e Hiperautomação (PUC Minas), ligado à minha
-> transição de carreira para IA/Dados.
+> Inteligente: RPA, IA e Hiperautomação (PUC Minas).
 
 ## Problema
 

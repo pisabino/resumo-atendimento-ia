@@ -37,8 +37,20 @@ Um prompt único, com:
   (4) cliente pediu para falar com outro time (sucesso do cliente) e ficou
   de retornar. Quando identificados, o prompt gera avisos e sugestões de
   mensagem — sem inventar conteúdo, só reorganizando o que já foi dito.
+- **Filtragem explícita de metadados técnicos** — campos operacionais do
+  ticket (fila, canal de entrada, horário de abertura, campos do formulário
+  lateral) são usados só internamente para as validações condicionais;
+  é proibido narrá-los no resumo final, que fica focado no problema de
+  negócio e na ação técnica do analista.
 - **Formato de saída rígido** (rótulos em negrito, espaçamento, listas) para
   colar direto no campo de observação do ticket sem retrabalho manual.
+
+Duas versões do prompt estão incluídas:
+- [`prompt/resumir-atendimento.md`](prompt/resumir-atendimento.md) — versão
+  completa, com rastreio de tarefas de desenvolvimento/SDC (seção 9).
+- [`prompt/resumir-atendimento-basico.md`](prompt/resumir-atendimento-basico.md) —
+  variante simplificada, sem a camada de rastreio de tarefas, para times de
+  suporte sem integração com board de tarefas.
 
 Depois de validado no fluxo via Gemini (web), a lógica foi adaptada pelo
 time para rodar também na IA de suporte interna da empresa — essa segunda
@@ -62,7 +74,8 @@ qual gateway/regra foi acionado sem precisar ler o prompt inteiro.
 ## Estrutura
 
 ```
-prompt/resumir-atendimento.md         → prompt completo, sanitizado
+prompt/resumir-atendimento.md         → prompt completo (c/ rastreio de tarefas), sanitizado
+prompt/resumir-atendimento-basico.md  → variante simplificada, sem rastreio de tarefas
 exemplos/exemplo-1-tarefa-nao-vinculada.md → regra 9.1 (tarefa ClickUp comentada, não vinculada)
 exemplos/exemplo-2-sdc-pendente.md         → regra 9.4 (solicitação de SDC, retorno pendente)
 exemplos/exemplo-3-tarefa-vinculada.md     → regra 9.2 (tarefa ClickUp já vinculada)

@@ -1,4 +1,4 @@
-# Exemplo 1 (dados 100% fictícios) — Regra 9.3b: Tarefa ClickUp (SL) comentada, não vinculada
+# Exemplo 1 (dados 100% fictícios) — Tarefa SL comentada, não vinculada
 
 ![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-1-tarefa-nao-vinculada.png)
 
@@ -15,10 +15,10 @@
 > revisar a regra de CFOP por estado, porque pode acontecer de novo com
 > outros clientes.
 
-*(Campo "ClickUp" no ticket do Movidesk: em branco)*
-*(Campo "Documentação externa": em branco)*
+*(Campo "ClickUp" visível na tela do ticket Movidesk: em branco)*
+*(Campo "Documentação externa" visível na tela: em branco)*
 
-## Saída gerada pelo prompt
+## Etapa 1 — Saída do `prompt/resumir-atendimento.md` (resumo factual)
 
 **Erro ao emitir NF-e por CFOP inválido**
 
@@ -57,10 +57,23 @@ atendimento (SL-30842), mas não preenchida no campo "ClickUp" do ticket.
 **Fonte de dados:**
 - Contexto obtido pela leitura da conversa do chat/ticket
 
+## Etapa 2 — Saída do `prompt/sugerir-acao-mensagem-cliente.md`
+
+**Ação no Ticket:**
+Demanda do cliente já resolvida e confirmada; falta apenas formalizar a
+tarefa SL comentada pelo analista no campo "ClickUp" do ticket. Avaliar
+abertura de tarefa de melhoria (revisão da regra de CFOP por estado) caso
+ainda não exista uma equivalente em aberto, sem bloquear o encerramento
+deste atendimento — manter em **Resolver**.
+
+*(Sem bloco de mensagem ao cliente: a resolução já foi confirmada por ele
+na própria conversa, sem pendência de retorno.)*
+
 ## Por que este exemplo importa
 
-Cobre a regra 9.3b (nova numeração da v4 do prompt): quando o histórico já
-cita uma tarefa técnica (**SL-xxxxx**) aberta pelo analista, mas o campo
-"ClickUp" do ticket ainda está vazio, o prompt gera o aviso automaticamente
-na **Observação:** — sem que o analista precise lembrar de formalizar isso
-depois.
+Mostra a separação de responsabilidades da v5: o `resumir-atendimento.md`
+só registra o fato (tarefa comentada, campo vazio) na **Observação**; quem
+decide o que fazer com isso — e se cabe mensagem ao cliente — é o prompt
+`sugerir-acao-mensagem-cliente.md`, que aqui conclui corretamente que o
+ticket já pode ser resolvido, sem gerar mensagem redundante para um
+cliente que já confirmou a solução.

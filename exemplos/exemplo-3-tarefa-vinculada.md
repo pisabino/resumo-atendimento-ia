@@ -1,4 +1,4 @@
-# Exemplo 3 (dados 100% fictícios) — Regra 9.6 Cenário 3a: Tarefa SL já vinculada, cliente como interessado
+# Exemplo 3 (dados 100% fictícios) — Tarefa SL já vinculada, cliente interessado
 
 ![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-3-tarefa-vinculada.png)
 
@@ -15,10 +15,10 @@
 > **Analista:** Isso, assim que tiver uma atualização o time te avisa por
 > e-mail automaticamente.
 
-*(Campo "ClickUp" no ticket do Movidesk: preenchido com `SL-50219`)*
-*(Campo "Documentação externa": em branco)*
+*(Campo "ClickUp" visível na tela do ticket Movidesk: preenchido com `SL-50219`)*
+*(Campo "Documentação externa" visível na tela: em branco)*
 
-## Saída gerada pelo prompt
+## Etapa 1 — Saída do `prompt/resumir-atendimento.md` (resumo factual)
 
 **Solicitação de relatório de estoque consolidado por filial**
 
@@ -59,33 +59,27 @@ e que receberá retorno assim que houver atualização.
 **Fonte de dados:**
 - Contexto obtido pela leitura da conversa do chat/ticket
 
----
+## Etapa 2 — Saída do `prompt/sugerir-acao-mensagem-cliente.md`
 
-**Sugestão de mensagem para retorno ao cliente (Tarefa em Andamento — Interessado):**
+**Ação no Ticket:**
+Atendimento já vinculado à tarefa técnica SL-50219, existente antes deste
+ticket. Não duplicar: acompanhar apenas na tarefa principal e manter o
+ticket em **Andamento da solicitação** até a atualização do time técnico.
 
-> Olá, [Nome do Cliente], tudo bem?
->
-> Passando para informar que já temos uma tarefa em aberto para tratar
-> dessa demanda e você foi colocado como interessado para acompanhar o
-> andamento.
->
-> Qualquer dúvida, ficamos à disposição!
+**Sugestão de mensagem ao cliente:**
 
----
+Olá, [Nome do Cliente], tudo bem?
+
+Passando para confirmar que sua solicitação já está sendo acompanhada
+junto à nossa equipe técnica, e assim que houver uma atualização, entramos
+em contato com você diretamente.
+
+Qualquer dúvida, ficamos à disposição!
 
 ## Por que este exemplo importa
 
-Cobre o **Cenário 3a** da regra 9.6 (nova numeração da v4): o analista já
-**vinculou** o atendimento a uma tarefa técnica existente (**SL-xxxxx**)
-no ClickUp, colocando o cliente como interessado. O prompt reconhece isso
-e gera automaticamente a mensagem padrão de "tarefa em andamento", sem que
-o analista precise redigir nada na hora.
-
-**Importância prática (evita erro humano):** no fluxo do dia a dia, é fácil
-o analista mencionar verbalmente uma tarefa ao cliente e esquecer de
-formalizar isso depois — por volume de atendimentos ou pela correria do
-plantão. Como o resumo gerado já registra a tarefa vinculada de forma
-estruturada, o campo "ClickUp" do Movidesk fica consistente, e qualquer
-analista que reabra o ticket depois já enxerga o contexto completo — sem
-precisar pedir ao cliente para repetir a situação, e o cliente recebe o
-feedback por e-mail de que a demanda já está sendo assistida.
+Aqui a **trava de direção do retorno** do `sugerir-acao-mensagem-cliente.md`
+escolhe o cenário correto: como foi o **suporte** quem assumiu o
+acompanhamento (tarefa já vinculada, time retorna por e-mail), a mensagem
+confirma "entramos em contato com você" — e nunca "ficamos no aguardo do
+seu retorno", que inverteria a responsabilidade.

@@ -1,4 +1,4 @@
-# Exemplo 2 (dados 100% fictícios) — Regra 9.5 Cenário 1a: Interesse em SDC sem confirmação
+# Exemplo 2 (dados 100% fictícios) — Interesse em SDC, sem confirmação
 
 ![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-2-sdc-pendente.png)
 
@@ -16,11 +16,11 @@
 > confirmar se vamos fechar a contratação de horas ou não.
 > **Analista:** Perfeito, sem problema! Fico no aguardo então.
 
-*(Campo "ClickUp" no ticket do Movidesk: em branco — não há tarefa de
-desenvolvimento envolvida, é encaminhamento comercial/SDC)*
-*(Campo "Documentação externa": marcado como "Não")*
+*(Campo "ClickUp" visível na tela do ticket Movidesk: em branco — não há
+tarefa técnica envolvida, é encaminhamento comercial/SDC)*
+*(Campo "Documentação externa" visível na tela: marcado como "Não")*
 
-## Saída gerada pelo prompt
+## Etapa 1 — Saída do `prompt/resumir-atendimento.md` (resumo factual)
 
 **Dúvida sobre ajustes no plano de contas**
 
@@ -58,35 +58,36 @@ para confirmar se fechará ou não a contratação.
 
 ---
 
-**Observação:** gerado por IA — Atenção: o ticket deve aguardar o retorno
-do cliente, devido à solicitação de SDC (Sucesso do Cliente).
+**Observação:** gerado por IA
 
 **Fonte de dados:**
 - Contexto obtido pela leitura da conversa do chat/ticket
 
----
+## Etapa 2 — Saída do `prompt/sugerir-acao-mensagem-cliente.md`
 
-**Sugestão de mensagem para retorno ao cliente (Aguardando Retorno — SDC):**
+**Ação no Ticket:**
+Encaminhamento comercial para o time de Sucesso do Cliente (SDC), ainda
+sem confirmação de contratação. Manter o ticket aguardando o retorno do
+cliente sobre a aprovação interna; sem tarefa ClickUp envolvida neste
+encaminhamento.
 
-> Olá, [Nome do Cliente], tudo bem?
->
-> Conforme conversamos em nosso atendimento, fico no aguardo do seu retorno
-> assim que puder verificar internamente com seus gestores caso deseje
-> confirmar o suporte com o nosso time de Sucesso do Cliente (SDC).
->
-> Quando estiver disponível, é só nos retornar por aqui ou abrir um novo
-> atendimento. Qualquer dúvida, fico à disposição!
+**Sugestão de mensagem ao cliente:**
 
----
+Olá, [Nome do Cliente], tudo bem?
+
+Conforme conversamos, ficamos no aguardo do seu retorno assim que puder
+verificar internamente com seus gestores, para confirmarmos a consultoria
+com o nosso time de Sucesso do Cliente sobre a revisão do plano de contas.
+
+Qualquer dúvida, fico à disposição!
 
 ## Por que este exemplo importa
 
-Cobre o **Cenário 1a** da regra 9.5 (nova numeração da v4): cliente
-demonstrou interesse em contratar horas de SDC mas **ainda não confirmou**
-a contratação — por isso nenhuma tarefa **SDC-xxxxx** é citada ainda. O
-prompt reconhece essa intenção comercial pendente a partir do contexto da
-conversa, sem depender de nenhum campo estruturado preenchido manualmente.
-
-O ganho prático: se outro analista assumir esse atendimento depois, o
-contexto já está consolidado no resumo — ele sabe exatamente o motivo da
-pendência e não precisa pedir ao cliente para repetir a situação.
+O prompt de resumo (`resumir-atendimento.md`) nem precisa de um bloco
+condicional dedicado a SDC — ele só registra o fato (sugestão de
+consultoria, retorno do cliente pendente) na narrativa normal do
+atendimento. É o `sugerir-acao-mensagem-cliente.md` quem interpreta essa
+pendência comercial e aplica a **trava de direção do retorno**: como quem
+precisa retornar aqui é o **cliente**, a mensagem usa "ficamos no aguardo
+do seu retorno" — nunca "estamos verificando e retornaremos", que seria a
+direção inversa.

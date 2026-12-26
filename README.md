@@ -1,8 +1,9 @@
 # Resumo Automático de Atendimento com IA Generativa
 
-Prompt estruturado (Google Gemini) que analisa o histórico completo de um
-atendimento de suporte — texto, áudio e prints de tela — e gera um registro
-padronizado, auditável e sem alucinação, prontos para colar de volta no
+Dois prompts complementares (Google Gemini) que analisam o histórico
+completo de um atendimento de suporte — texto, áudio, prints e documentos
+— e geram (1) um registro padronizado e auditável, e (2) a ação
+operacional e a mensagem ao cliente, prontos para colar de volta no
 sistema de tickets.
 
 > **Contexto:** desenvolvido para o time de suporte técnico de um ERP
@@ -11,6 +12,34 @@ sistema de tickets.
 > internos foram sanitizados; a lógica de negócio é a real, usada em
 > produção). Projeto de portfólio da minha Pós-graduação em Automação
 > Inteligente: RPA, IA e Hiperautomação (PUC Minas).
+
+## Novidades (v5)
+
+A versão mais recente separou o que antes era um prompt único em dois,
+cada um com uma responsabilidade clara:
+
+- **`prompt/resumir-atendimento.md`** — só gera o **registro factual** do
+  atendimento (o que aconteceu, por que e como foi resolvido). Não decide
+  mais status de ticket nem redige mensagem ao cliente.
+- **`prompt/sugerir-acao-mensagem-cliente.md`** (novo) — lê o resumo e o
+  contexto do atendimento e decide a **ação operacional** (status do
+  ticket, tarefa ClickUp) e, quando cabível, a **mensagem ao cliente** —
+  com uma trava anti-inversão que garante que a mensagem nunca erra quem
+  deveria retornar (suporte ou cliente).
+
+Outras mudanças do prompt de resumo:
+- **Contexto da Ligação:** quando há áudio de ligação efetivamente
+  anexado e ouvido, um bloco novo resume participantes, motivo e desfecho
+  da chamada — sem repetir o passo a passo técnico já coberto em
+  **Solução**.
+- **Zero invenção de nome de arquivo:** o nome de qualquer anexo citado em
+  **Fonte de dados** é transcrito exatamente como veio, com descrição
+  factual do conteúdo — proibido generalizar para nomes como
+  "gravacao_cliente.mp3".
+- **Campo não visível ≠ campo vazio:** se o formulário lateral do ticket
+  não estiver visível na captura analisada, o prompt não presume que o
+  campo está em branco — sinaliza objetivamente a limitação em vez de
+  arriscar um palpite.
 
 ## Problema
 
@@ -22,38 +51,39 @@ gerava perda de informação para quem reabria o ticket depois.
 
 ## Solução
 
-Um prompt único, com:
+**1. `prompt/resumir-atendimento.md` — registro factual**
 - **Regra de zero alucinação** como prioridade absoluta — só registra o que
-  está literalmente no texto, imagem ou áudio da conversa; nunca completa
-  dados ausentes "por plausibilidade".
+  está literalmente no texto, imagem, documento ou áudio da conversa;
+  nunca completa dados ausentes "por plausibilidade".
 - **Fluxo de extração estruturado**: título, categoria, demanda, análise,
-  solução, documentação, métricas de satisfação/churn com citações literais
-  do cliente.
-- **Verificações condicionais automáticas** — o prompt cobre cenários
-  distintos sem intervenção manual: tarefa técnica (**SL-xxxxx**) comentada
-  na conversa mas não vinculada ao ticket; tarefa já vinculada, gerando
-  sugestão de retorno padrão; cliente combinou retorno por outro canal;
-  cliente demonstrou interesse ou confirmou contratação com o time de
-  Sucesso do Cliente (**SDC-xxxxx**). Quando identificados, o prompt gera
-  avisos e sugestões de mensagem — sem inventar conteúdo, só reorganizando
-  o que já foi dito.
+  solução, contexto da ligação (quando há áudio), documentação, métricas
+  de satisfação/churn com citações literais do cliente.
 - **Filtragem explícita de metadados técnicos** — campos operacionais do
   ticket (fila, canal de entrada, horário de abertura, campos do formulário
-  lateral) são usados só internamente para as validações condicionais;
-  é proibido narrá-los no resumo final, que fica focado no problema de
-  negócio e na ação técnica do analista.
-- **Formato de saída rígido** (rótulos em negrito, espaçamento, listas) para
-  colar direto no campo de observação do ticket sem retrabalho manual.
+  lateral) são usados só internamente; é proibido narrá-los no resumo
+  final, que fica focado no problema de negócio e na ação técnica do
+  analista.
 
-Duas versões do prompt estão incluídas:
+**2. `prompt/sugerir-acao-mensagem-cliente.md` — ação e mensagem**
+- Diferencia tarefa técnica (**SL-xxxxx**) de tarefa de Sucesso do Cliente
+  (**SDC-xxxxx**) e decide status do ticket (**Escrita de #**, **Andamento
+  da solicitação** ou **Resolver**).
+- **Trava anti-inversão de retorno**: identifica se é o suporte ou o
+  cliente quem deve retornar, e nunca gera a mensagem errada.
+- Mensagem em linguagem simples, sem termos técnicos nem menção a
+  terceiros, pronta para colar no ticket.
+
+**Formato de saída rígido** em ambos (rótulos em negrito, espaçamento,
+listas) para colar direto no campo de observação do ticket sem retrabalho
+manual.
+
+Duas versões do prompt de resumo estão incluídas:
 - [`prompt/resumir-atendimento.md`](prompt/resumir-atendimento.md) — versão
-  completa (v4), com rastreio de tarefas técnicas (**SL**) e de Sucesso do
-  Cliente (**SDC**) separadamente (seção 9), além de leitura de documentos
-  anexados como fonte adicional.
+  completa (v5), com os recursos descritos em "Novidades" acima.
 - [`prompt/resumir-atendimento-basico.md`](prompt/resumir-atendimento-basico.md) —
-  variante simplificada, sem a camada de rastreio de tarefas, para times de
-  suporte sem integração com board de tarefas (ainda na versão anterior,
-  não revisada nesta atualização).
+  variante simplificada, sem a camada de rastreio de tarefas nem o
+  complemento de áudio (ainda na versão anterior, não revisada nesta
+  atualização).
 
 Depois de validado no fluxo via Gemini (web), a lógica foi adaptada pelo
 time para rodar também na IA de suporte interna da empresa — essa segunda
@@ -70,45 +100,52 @@ BPMN 2.0 — gerado com [bpmn.io](https://bpmn.io), open source):
 Arquivo fonte editável: [`docs/fluxo-decisao-bpmn.bpmn`](docs/fluxo-decisao-bpmn.bpmn)
 (abre em qualquer modelador BPMN 2.0 compatível, ex. Camunda Modeler).
 
-Cada exemplo em `exemplos/` traz também o mesmo diagrama com o caminho
-percorrido naquele caso destacado em verde, pra visualizar rapidamente
-qual gateway/regra foi acionado sem precisar ler o prompt inteiro.
+> **Nota:** o diagrama retrata a arquitetura anterior (prompt único, v4).
+> Os exemplos em `exemplos/` já refletem o fluxo em dois prompts da v5; o
+> diagrama será atualizado numa próxima revisão.
 
 ## Estrutura
 
 ```
-prompt/resumir-atendimento.md         → prompt completo (c/ rastreio de tarefas), sanitizado
-prompt/resumir-atendimento-basico.md  → variante simplificada, sem rastreio de tarefas
-exemplos/exemplo-1-tarefa-nao-vinculada.md → regra 9.1 (tarefa ClickUp comentada, não vinculada)
-exemplos/exemplo-2-sdc-pendente.md         → regra 9.4 (solicitação de SDC, retorno pendente)
-exemplos/exemplo-3-tarefa-vinculada.md     → regra 9.2 (tarefa ClickUp já vinculada)
-exemplos/exemplo-4-sentimento-frustrado.md → regra 8 (métricas de sentimento/satisfação/churn)
-exemplos/exemplo-5-retorno-combinado.md    → regra 9.3 (cliente combinou retorno por e-mail)
-docs/fluxo-decisao-bpmn.png            → diagrama BPMN da lógica condicional
-docs/fluxo-decisao-bpmn.bpmn           → fonte editável do diagrama (BPMN 2.0)
+prompt/resumir-atendimento.md              → registro factual (v5), sanitizado
+prompt/sugerir-acao-mensagem-cliente.md    → ação operacional + mensagem ao cliente (novo, v5)
+prompt/resumir-atendimento-basico.md       → variante simplificada (versão anterior)
+exemplos/exemplo-1-tarefa-nao-vinculada.md → tarefa SL comentada, não vinculada
+exemplos/exemplo-2-sdc-pendente.md         → interesse em SDC, sem confirmação
+exemplos/exemplo-3-tarefa-vinculada.md     → tarefa SL já vinculada, cliente interessado
+exemplos/exemplo-4-sentimento-frustrado.md → sentimento frustrado + melhoria não registrada
+exemplos/exemplo-5-retorno-combinado.md    → cliente combinou retorno por e-mail
+exemplos/exemplo-6-contexto-ligacao.md     → bloco "Contexto da Ligação" (áudio anexado)
+docs/fluxo-decisao-bpmn.png                → diagrama BPMN da lógica condicional (v4)
+docs/fluxo-decisao-bpmn.bpmn               → fonte editável do diagrama (BPMN 2.0)
 ```
 
 ## Exemplos
 
-| # | Cenário | Regra do prompt demonstrada |
-|---|---|---|
-| 1 | Tarefa técnica (SL) comentada na conversa, mas não vinculada ao ticket | 9.3b |
-| 2 | Cliente demonstrou interesse em SDC, sem confirmar contratação ainda | 9.5 (Cenário 1a) |
-| 3 | Demanda já vinculada a tarefa técnica (SL) existente, cliente como interessado | 9.6 (Cenário 3a) |
-| 4 | Cliente frustrado por limitação estrutural do sistema (sem gatilho condicional) | 8 |
-| 5 | Cliente precisa confirmar algo internamente e retorna por e-mail | 9.7 |
+Cada exemplo mostra as duas etapas: a saída do prompt de resumo e, em
+seguida, a saída do prompt de ação/mensagem.
 
-Os cinco juntos cobrem as principais verificações condicionais da seção 9 e
-a classificação objetiva de sentimento/satisfação/churn (8) em um caso onde
-nenhum bloco condicional se aplica — mostrando que o prompt não gera ruído
-fora de contexto.
+| # | Cenário |
+|---|---|
+| 1 | Tarefa técnica (SL) comentada na conversa, mas não vinculada ao ticket — já resolvido, sem mensagem necessária |
+| 2 | Cliente demonstrou interesse em SDC, sem confirmar contratação — aguardando retorno do cliente |
+| 3 | Demanda já vinculada a tarefa técnica (SL) existente — suporte retorna ao cliente |
+| 4 | Cliente frustrado por limitação estrutural, melhoria ainda não registrada — suporte assume o retorno |
+| 5 | Cliente precisa confirmar algo internamente e retorna por e-mail |
+| 6 | Ligação por áudio anexada: bloco "Contexto da Ligação" e rastreabilidade de arquivo |
+
+Juntos, cobrem a separação entre fato (resumo) e decisão (ação/mensagem),
+a trava anti-inversão de retorno nos dois sentidos (suporte→cliente e
+cliente→suporte), e o novo recurso de áudio da v5.
 
 ## Resultado
 
 - Padronização total do formato de resumo entre analistas.
 - Zero retrabalho para identificar pendências esquecidas (tarefa de
   desenvolvimento sem vínculo, retorno de cliente combinado, solicitação a
-  outro time) — o prompt sinaliza automaticamente.
+  outro time) — os prompts sinalizam e decidem automaticamente.
+- Separação de responsabilidades reduz risco de mensagem incoerente com o
+  fato registrado.
 - Base para a adaptação posterior à IA de suporte interna da empresa.
 
 ## Stack

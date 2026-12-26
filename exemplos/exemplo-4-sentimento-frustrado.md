@@ -1,13 +1,10 @@
-# Exemplo 4 (dados 100% fictícios) — Métricas de sentimento/satisfação/churn
+# Exemplo 4 (dados 100% fictícios) — Sentimento frustrado + melhoria ainda não registrada
 
-Diferente dos exemplos 1-3 (focados nas verificações condicionais), este
-cobre a **Regra 8 — Métricas do Cliente e Classificação**: o ponto em que o
-prompt ajuda o analista a enxergar, de forma objetiva e baseada em citações
-literais, como o atendimento realmente impactou o cliente — inclusive
-quando a causa não é um bug, mas uma limitação do próprio sistema frente à
-expectativa do cliente.
+Diferente dos exemplos 1-3 (focados em tarefas ClickUp e encaminhamentos),
+este cobre a métricas do cliente (sentimento/satisfação/churn) combinadas
+com uma ação de **escopo de melhoria** ainda não formalizada.
 
-![Caminho percorrido no fluxo (destacado em verde) — nenhum bloco condicional acionado](../docs/fluxo-exemplo-4-sentimento-frustrado.png)
+![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-4-sentimento-frustrado.png)
 
 ## Entrada (histórico do atendimento, resumido)
 
@@ -24,11 +21,11 @@ expectativa do cliente.
 > melhoria para o time avaliar uma sincronização mais frequente.
 > **Cliente:** Tá bom, mas eu preciso de uma solução, não só de registrar.
 
-*(Campo "ClickUp" no ticket do Movidesk: em branco — melhoria ainda não
-formalizada em tarefa)*
-*(Campo "Documentação externa": em branco)*
+*(Campo "ClickUp" visível na tela do ticket Movidesk: em branco — melhoria
+ainda não formalizada em tarefa)*
+*(Campo "Documentação externa" visível na tela: em branco)*
 
-## Saída gerada pelo prompt
+## Etapa 1 — Saída do `prompt/resumir-atendimento.md` (resumo factual)
 
 **Sincronização de estoque em tempo real não disponível no módulo de Vendas**
 
@@ -78,15 +75,32 @@ Cliente não considerou a orientação como resolução definitiva do problema.
 **Fonte de dados:**
 - Contexto obtido pela leitura da conversa do chat/ticket
 
+## Etapa 2 — Saída do `prompt/sugerir-acao-mensagem-cliente.md`
+
+**Ação no Ticket:**
+Solicitação do cliente é uma melhoria (sistema não possui o recurso hoje,
+sem erro envolvido), ainda não formalizada em tarefa ClickUp. Avaliar
+abertura de tarefa de melhoria para sincronização de estoque mais
+frequente e manter o ticket em **Escrita de #** até a tarefa ser criada,
+sem resolver enquanto o cliente seguir sem retorno sobre o andamento.
+
+**Sugestão de mensagem ao cliente:**
+
+Olá, [Nome do Cliente], tudo bem?
+
+Estamos registrando sua solicitação internamente junto ao time
+responsável e retornaremos assim que houver uma atualização sobre a
+sincronização de estoque em tempo real.
+
+Qualquer dúvida, fico à disposição!
+
 ## Por que este exemplo importa
 
-Mostra o prompt em um cenário **sem nenhuma das verificações condicionais**
-das regras 9.1 a 9.4 (nenhum bloco complementar é gerado) — útil pra
-provar que o prompt não força avisos fora de contexto. O valor aqui está
-inteiro na **Regra 8**: a classificação de sentimento/satisfação/churn
-não é um número arbitrário, é ancorada em citações literais do cliente, o
-que dá ao analista (ou ao gestor revisando depois) uma leitura objetiva de
-como aquele atendimento específico repercutiu — distinguindo um problema
-técnico pontual resolvido (exemplos 1 e 3, cliente satisfeito) de uma
-limitação estrutural que já gerou desgaste repetido e risco real de
-insatisfação contínua.
+Mostra que a classificação de sentimento/satisfação/churn do
+`resumir-atendimento.md` (ancorada em citações literais) é só metade da
+história: sozinha, ela não decide o que fazer. É o
+`sugerir-acao-mensagem-cliente.md` que lê o escopo (melhoria, ainda sem
+tarefa) e a direção do retorno (suporte assumiu a análise) para concluir
+corretamente que, mesmo com o cliente frustrado, quem deve retornar agora
+é o **suporte** — evitando a mensagem errada ("ficamos no aguardo do seu
+retorno") para um cliente que já fez sua parte.

@@ -1,4 +1,4 @@
-# Exemplo 5 (dados 100% fictícios) — Regra 9.7: Retorno do cliente confirmado
+# Exemplo 5 (dados 100% fictícios) — Retorno combinado com o cliente
 
 ![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-5-retorno-combinado.png)
 
@@ -18,11 +18,11 @@
 > **Analista:** Perfeito, fico no aguardo então. Qualquer coisa só
 > responder esse mesmo e-mail.
 
-*(Campo "ClickUp" no ticket do Movidesk: em branco — não há tarefa de
-desenvolvimento envolvida)*
-*(Campo "Documentação externa": marcado como "Não")*
+*(Campo "ClickUp" visível na tela do ticket Movidesk: em branco — não há
+tarefa técnica envolvida)*
+*(Campo "Documentação externa" visível na tela: marcado como "Não")*
 
-## Saída gerada pelo prompt
+## Etapa 1 — Saída do `prompt/resumir-atendimento.md` (resumo factual)
 
 **Divergência no percentual de desconto aplicado em proposta**
 
@@ -65,31 +65,30 @@ confirmação do percentual, ainda no mesmo dia.
 **Fonte de dados:**
 - Contexto obtido pela leitura da conversa do chat/ticket
 
----
+## Etapa 2 — Saída do `prompt/sugerir-acao-mensagem-cliente.md`
 
-**Sugestão de mensagem para retorno ao cliente (Aguardando Retorno):**
+**Ação no Ticket:**
+Sem tarefa técnica envolvida; pendência depende exclusivamente de
+confirmação do cliente junto ao seu time comercial interno. Manter o
+ticket aguardando o retorno do cliente por e-mail.
 
-> Olá, [Nome do Cliente], tudo bem?
->
-> Conforme alinhamos em nosso atendimento, fico no aguardo do seu retorno
-> por e-mail referente à confirmação do percentual de desconto aprovado
-> pelo seu time comercial.
->
-> Assim que tiver uma atualização, é só nos acionar. Qualquer dúvida, fico
-> à disposição!
+**Sugestão de mensagem ao cliente:**
 
----
+Olá, [Nome do Cliente], tudo bem?
+
+Conforme alinhamos, ficamos no aguardo do seu retorno por e-mail com a
+confirmação do percentual de desconto aprovado pelo seu time comercial.
+
+Qualquer dúvida, fico à disposição!
 
 ## Por que este exemplo importa
 
-Cobre a regra 9.7 (nova numeração da v4), distinta das demais já
-ilustradas: diferente da 9.3b (há tarefa ClickUp comentada) e da 9.6 (campo
-ClickUp preenchido), aqui não há tarefa de desenvolvimento nenhuma
-envolvida; e diferente da 9.5 (SDC), não é um encaminhamento comercial para
-outro time — é uma pendência de confirmação que depende exclusivamente do
-**cliente** verificar algo internamente e retornar por um canal já
-combinado (e-mail, neste caso). O prompt reconhece esse tipo de pendência
-pelo contexto da conversa (sem campo estruturado específico para isso) e
-gera a mensagem de acompanhamento correta — garantindo que, se o cliente
-demorar a responder, qualquer analista que reabra o ticket saiba
+Cobre o caso em que não há nenhuma tarefa de desenvolvimento nem
+encaminhamento comercial para outro time — é uma pendência de confirmação
+que depende exclusivamente do **cliente** verificar algo internamente e
+retornar por um canal já combinado (e-mail, neste caso). A trava de
+direção do retorno do `sugerir-acao-mensagem-cliente.md` reconhece esse
+tipo de pendência pelo contexto da conversa (sem nenhum campo estruturado
+específico para isso) e gera a mensagem correta — garantindo que, se o
+cliente demorar a responder, qualquer analista que reabra o ticket saiba
 exatamente o que está pendente e de quem.

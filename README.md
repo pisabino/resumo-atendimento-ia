@@ -1,10 +1,12 @@
 # Resumo Automático de Atendimento com IA Generativa
 
-Dois prompts complementares (Google Gemini) que analisam o histórico
-completo de um atendimento de suporte — texto, áudio, prints e documentos
-— e geram (1) um registro padronizado e auditável, e (2) a ação
-operacional e a mensagem ao cliente, prontos para colar de volta no
-sistema de tickets.
+Pipeline de dois prompts de IA generativa que padroniza a documentação de
+atendimentos de suporte técnico. O primeiro analisa o histórico do
+atendimento — texto, áudio e capturas de tela — e produz um registro
+factual e auditável, sob regra estrita de zero alucinação. O segundo
+interpreta esse registro e determina a ação operacional e a mensagem ao
+cliente, com validação que impede inversão de responsabilidade entre
+suporte e cliente. A lógica de decisão está documentada em diagrama BPMN.
 
 > **Contexto:** desenvolvido para o time de suporte técnico de um ERP
 > (aqui referido como **NovaTech ERP**, nome fictício — dados, domínio

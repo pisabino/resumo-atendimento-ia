@@ -5,6 +5,8 @@ anexado e ouvido, o resumo ganha um bloco **Contexto da Ligação**, e a
 **Fonte de dados** passa a citar o nome literal do arquivo e uma descrição
 curta do seu conteúdo — sem tags, timestamps ou nomes inventados.
 
+![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-6-contexto-ligacao.png)
+
 ## Entrada (histórico do atendimento, resumido)
 
 > **Cliente (chat):** Abri esse ticket só pra registrar, mas na verdade já

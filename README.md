@@ -92,17 +92,20 @@ não é necessária para demonstrar a lógica, que é a mesma).
 
 ## Fluxo de decisão (BPMN)
 
-Modelagem da lógica condicional do prompt (pool, raias e gateways, notação
-BPMN 2.0 — gerado com [bpmn.io](https://bpmn.io), open source):
+Modelagem da lógica condicional dos dois prompts como uma colaboração
+entre dois pools — um por prompt, com a mensagem entre eles representando
+a passagem do resumo para a etapa de ação (notação BPMN 2.0, gerado com
+[bpmn.io](https://bpmn.io), open source):
 
-![Fluxo de decisão do prompt](docs/fluxo-decisao-bpmn.png)
+![Fluxo de decisão dos dois prompts](docs/fluxo-decisao-bpmn.png)
 
 Arquivo fonte editável: [`docs/fluxo-decisao-bpmn.bpmn`](docs/fluxo-decisao-bpmn.bpmn)
 (abre em qualquer modelador BPMN 2.0 compatível, ex. Camunda Modeler).
 
-> **Nota:** o diagrama retrata a arquitetura anterior (prompt único, v4).
-> Os exemplos em `exemplos/` já refletem o fluxo em dois prompts da v5; o
-> diagrama será atualizado numa próxima revisão.
+Cada exemplo em `exemplos/` traz o mesmo diagrama com o caminho percorrido
+naquele caso destacado em verde nas duas pools, pra visualizar rapidamente
+qual gateway de cada prompt foi acionado sem precisar ler os prompts
+inteiros.
 
 ## Estrutura
 

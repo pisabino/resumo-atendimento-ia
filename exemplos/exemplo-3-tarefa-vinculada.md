@@ -1,4 +1,4 @@
-# Exemplo 3 (dados 100% fictícios) — Regra 9.2: Tarefa ClickUp já vinculada
+# Exemplo 3 (dados 100% fictícios) — Regra 9.6 Cenário 3a: Tarefa SL já vinculada, cliente como interessado
 
 ![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-3-tarefa-vinculada.png)
 
@@ -56,16 +56,18 @@ e que receberá retorno assim que houver atualização.
 
 **Observação:** gerado por IA
 
+**Fonte de dados:**
+- Contexto obtido pela leitura da conversa do chat/ticket
+
 ---
 
-**Sugestão de mensagem para retorno ao cliente (Tarefa ClickUp):**
+**Sugestão de mensagem para retorno ao cliente (Tarefa em Andamento — Interessado):**
 
 > Olá, [Nome do Cliente], tudo bem?
 >
-> Passando para informar que sua solicitação foi registrada e encaminhada
-> para a nossa equipe técnica. Tão logo tenhamos um retorno ou atualização
-> sobre o caso, entraremos em contato diretamente pelo seu e-mail
-> cadastrado.
+> Passando para informar que já temos uma tarefa em aberto para tratar
+> dessa demanda e você foi colocado como interessado para acompanhar o
+> andamento.
 >
 > Qualquer dúvida, ficamos à disposição!
 
@@ -73,12 +75,11 @@ e que receberá retorno assim que houver atualização.
 
 ## Por que este exemplo importa
 
-Diferente dos exemplos 1 (tarefa comentada mas **não** vinculada) e 2
-(solicitação de SDC pendente), este caso cobre o cenário em que o analista
-**já vinculou** a demanda a uma tarefa principal existente no ClickUp
-(campo preenchido) — o prompt reconhece isso e gera automaticamente a
-mensagem padrão de retorno, sem que o analista precise redigir nada na
-hora.
+Cobre o **Cenário 3a** da regra 9.6 (nova numeração da v4): o analista já
+**vinculou** o atendimento a uma tarefa técnica existente (**SL-xxxxx**)
+no ClickUp, colocando o cliente como interessado. O prompt reconhece isso
+e gera automaticamente a mensagem padrão de "tarefa em andamento", sem que
+o analista precise redigir nada na hora.
 
 **Importância prática (evita erro humano):** no fluxo do dia a dia, é fácil
 o analista mencionar verbalmente uma tarefa ao cliente e esquecer de

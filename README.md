@@ -29,13 +29,14 @@ Um prompt único, com:
 - **Fluxo de extração estruturado**: título, categoria, demanda, análise,
   solução, documentação, métricas de satisfação/churn com citações literais
   do cliente.
-- **Verificações condicionais automáticas** — o prompt cobre 4 cenários
-  distintos sem intervenção manual: (1) tarefa de desenvolvimento comentada
-  na conversa mas não vinculada ao ticket; (2) tarefa já vinculada, gerando
-  sugestão de retorno padrão; (3) cliente combinou retorno por outro canal;
-  (4) cliente pediu para falar com outro time (sucesso do cliente) e ficou
-  de retornar. Quando identificados, o prompt gera avisos e sugestões de
-  mensagem — sem inventar conteúdo, só reorganizando o que já foi dito.
+- **Verificações condicionais automáticas** — o prompt cobre cenários
+  distintos sem intervenção manual: tarefa técnica (**SL-xxxxx**) comentada
+  na conversa mas não vinculada ao ticket; tarefa já vinculada, gerando
+  sugestão de retorno padrão; cliente combinou retorno por outro canal;
+  cliente demonstrou interesse ou confirmou contratação com o time de
+  Sucesso do Cliente (**SDC-xxxxx**). Quando identificados, o prompt gera
+  avisos e sugestões de mensagem — sem inventar conteúdo, só reorganizando
+  o que já foi dito.
 - **Filtragem explícita de metadados técnicos** — campos operacionais do
   ticket (fila, canal de entrada, horário de abertura, campos do formulário
   lateral) são usados só internamente para as validações condicionais;
@@ -46,10 +47,13 @@ Um prompt único, com:
 
 Duas versões do prompt estão incluídas:
 - [`prompt/resumir-atendimento.md`](prompt/resumir-atendimento.md) — versão
-  completa, com rastreio de tarefas de desenvolvimento/SDC (seção 9).
+  completa (v4), com rastreio de tarefas técnicas (**SL**) e de Sucesso do
+  Cliente (**SDC**) separadamente (seção 9), além de leitura de documentos
+  anexados como fonte adicional.
 - [`prompt/resumir-atendimento-basico.md`](prompt/resumir-atendimento-basico.md) —
   variante simplificada, sem a camada de rastreio de tarefas, para times de
-  suporte sem integração com board de tarefas.
+  suporte sem integração com board de tarefas (ainda na versão anterior,
+  não revisada nesta atualização).
 
 Depois de validado no fluxo via Gemini (web), a lógica foi adaptada pelo
 time para rodar também na IA de suporte interna da empresa — essa segunda
@@ -88,14 +92,14 @@ docs/fluxo-decisao-bpmn.bpmn           → fonte editável do diagrama (BPMN 2.0
 
 | # | Cenário | Regra do prompt demonstrada |
 |---|---|---|
-| 1 | Tarefa de melhoria comentada na conversa, mas não vinculada ao ticket | 9.1 |
-| 2 | Cliente solicitou consultoria/SDC e ficou de retornar após aprovação interna | 9.4 |
-| 3 | Demanda já atendida por tarefa existente, vinculada pelo analista | 9.2 |
+| 1 | Tarefa técnica (SL) comentada na conversa, mas não vinculada ao ticket | 9.3b |
+| 2 | Cliente demonstrou interesse em SDC, sem confirmar contratação ainda | 9.5 (Cenário 1a) |
+| 3 | Demanda já vinculada a tarefa técnica (SL) existente, cliente como interessado | 9.6 (Cenário 3a) |
 | 4 | Cliente frustrado por limitação estrutural do sistema (sem gatilho condicional) | 8 |
-| 5 | Cliente precisa confirmar algo internamente e retorna por e-mail | 9.3 |
+| 5 | Cliente precisa confirmar algo internamente e retorna por e-mail | 9.7 |
 
-Os cinco juntos cobrem as 4 verificações condicionais (9.1 a 9.4) e a
-classificação objetiva de sentimento/satisfação/churn (8) em um caso onde
+Os cinco juntos cobrem as principais verificações condicionais da seção 9 e
+a classificação objetiva de sentimento/satisfação/churn (8) em um caso onde
 nenhum bloco condicional se aplica — mostrando que o prompt não gera ruído
 fora de contexto.
 

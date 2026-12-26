@@ -1,4 +1,4 @@
-# Exemplo 2 (dados 100% fictícios) — Regra 9.4: Solicitação de SDC com retorno pendente
+# Exemplo 2 (dados 100% fictícios) — Regra 9.5 Cenário 1a: Interesse em SDC sem confirmação
 
 ![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-2-sdc-pendente.png)
 
@@ -61,6 +61,9 @@ para confirmar se fechará ou não a contratação.
 **Observação:** gerado por IA — Atenção: o ticket deve aguardar o retorno
 do cliente, devido à solicitação de SDC (Sucesso do Cliente).
 
+**Fonte de dados:**
+- Contexto obtido pela leitura da conversa do chat/ticket
+
 ---
 
 **Sugestão de mensagem para retorno ao cliente (Aguardando Retorno — SDC):**
@@ -68,9 +71,8 @@ do cliente, devido à solicitação de SDC (Sucesso do Cliente).
 > Olá, [Nome do Cliente], tudo bem?
 >
 > Conforme conversamos em nosso atendimento, fico no aguardo do seu retorno
-> assim que puder verificar internamente com seus gestores, para darmos
-> seguimento à sua solicitação junto ao nosso time de Sucesso do Cliente
-> (SDC).
+> assim que puder verificar internamente com seus gestores caso deseje
+> confirmar o suporte com o nosso time de Sucesso do Cliente (SDC).
 >
 > Quando estiver disponível, é só nos retornar por aqui ou abrir um novo
 > atendimento. Qualquer dúvida, fico à disposição!
@@ -79,11 +81,11 @@ do cliente, devido à solicitação de SDC (Sucesso do Cliente).
 
 ## Por que este exemplo importa
 
-Diferente do Exemplo 1 (pendência técnica/ClickUp), este caso mostra a
-regra 9.4 em ação: o prompt reconhece uma **intenção comercial pendente**
-(contratação de horas de consultoria) a partir do contexto da conversa —
-sem que o campo "ClickUp" ou qualquer campo estruturado precise ser
-preenchido manualmente para isso ser detectado.
+Cobre o **Cenário 1a** da regra 9.5 (nova numeração da v4): cliente
+demonstrou interesse em contratar horas de SDC mas **ainda não confirmou**
+a contratação — por isso nenhuma tarefa **SDC-xxxxx** é citada ainda. O
+prompt reconhece essa intenção comercial pendente a partir do contexto da
+conversa, sem depender de nenhum campo estruturado preenchido manualmente.
 
 O ganho prático: se outro analista assumir esse atendimento depois, o
 contexto já está consolidado no resumo — ele sabe exatamente o motivo da

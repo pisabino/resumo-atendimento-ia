@@ -1,4 +1,4 @@
-# Exemplo 1 (dados 100% fictícios) — Regra 9.1: Tarefa ClickUp comentada, não vinculada
+# Exemplo 1 (dados 100% fictícios) — Regra 9.3b: Tarefa ClickUp (SL) comentada, não vinculada
 
 ![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-1-tarefa-nao-vinculada.png)
 
@@ -11,7 +11,7 @@
 > com sucesso.
 > **Cliente:** Perfeito, funcionou aqui também, muito obrigado!
 > **Analista:** Que bom! Vou deixar registrado por aqui. Abri a tarefa
-> SUP-30842 (código de exemplo, não real) no ClickUp para o time de produto
+> SL-30842 (código de exemplo, não real) no ClickUp para a equipe técnica
 > revisar a regra de CFOP por estado, porque pode acontecer de novo com
 > outros clientes.
 
@@ -52,4 +52,15 @@ Resultado: nota emitida com sucesso, confirmado pelo cliente.
 ---
 
 **Observação:** gerado por IA — Atenção: há uma tarefa ClickUp comentada no
-atendimento (SUP-30842), mas não preenchida no campo "ClickUp" do ticket.
+atendimento (SL-30842), mas não preenchida no campo "ClickUp" do ticket.
+
+**Fonte de dados:**
+- Contexto obtido pela leitura da conversa do chat/ticket
+
+## Por que este exemplo importa
+
+Cobre a regra 9.3b (nova numeração da v4 do prompt): quando o histórico já
+cita uma tarefa técnica (**SL-xxxxx**) aberta pelo analista, mas o campo
+"ClickUp" do ticket ainda está vazio, o prompt gera o aviso automaticamente
+na **Observação:** — sem que o analista precise lembrar de formalizar isso
+depois.

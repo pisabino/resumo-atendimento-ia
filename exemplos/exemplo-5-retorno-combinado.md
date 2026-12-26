@@ -1,4 +1,4 @@
-# Exemplo 5 (dados 100% fictícios) — Regra 9.3: Retorno do cliente combinado
+# Exemplo 5 (dados 100% fictícios) — Regra 9.7: Retorno do cliente confirmado
 
 ![Caminho percorrido no fluxo (destacado em verde)](../docs/fluxo-exemplo-5-retorno-combinado.png)
 
@@ -62,6 +62,9 @@ confirmação do percentual, ainda no mesmo dia.
 
 **Observação:** gerado por IA
 
+**Fonte de dados:**
+- Contexto obtido pela leitura da conversa do chat/ticket
+
 ---
 
 **Sugestão de mensagem para retorno ao cliente (Aguardando Retorno):**
@@ -79,11 +82,12 @@ confirmação do percentual, ainda no mesmo dia.
 
 ## Por que este exemplo importa
 
-Cobre a regra 9.3, distinta das demais já ilustradas: diferente da 9.1 (há
-tarefa ClickUp comentada) e da 9.2 (campo ClickUp preenchido), aqui não há
-tarefa de desenvolvimento nenhuma envolvida; e diferente da 9.4, não é um
-encaminhamento comercial para outro time (SDC) — é uma pendência de
-confirmação que depende exclusivamente do **cliente** verificar algo internamente e retornar por um canal já
+Cobre a regra 9.7 (nova numeração da v4), distinta das demais já
+ilustradas: diferente da 9.3b (há tarefa ClickUp comentada) e da 9.6 (campo
+ClickUp preenchido), aqui não há tarefa de desenvolvimento nenhuma
+envolvida; e diferente da 9.5 (SDC), não é um encaminhamento comercial para
+outro time — é uma pendência de confirmação que depende exclusivamente do
+**cliente** verificar algo internamente e retornar por um canal já
 combinado (e-mail, neste caso). O prompt reconhece esse tipo de pendência
 pelo contexto da conversa (sem campo estruturado específico para isso) e
 gera a mensagem de acompanhamento correta — garantindo que, se o cliente

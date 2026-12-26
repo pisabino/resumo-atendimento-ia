@@ -75,6 +75,9 @@ Cliente não considerou a orientação como resolução definitiva do problema.
 
 **Observação:** gerado por IA
 
+**Fonte de dados:**
+- Contexto obtido pela leitura da conversa do chat/ticket
+
 ## Por que este exemplo importa
 
 Mostra o prompt em um cenário **sem nenhuma das verificações condicionais**
